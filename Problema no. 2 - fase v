@@ -1,0 +1,59 @@
+print ( "Nombre del Estudiante: Yeimy Alejandra Gomez Alape")
+print ( "Grupo 213022_956" )
+print ( "Programa: INGENIERIA EN INTELIGENCIA ARTIFICIAL Y CIENCIA DE DATOS" )
+print ("Codigo Fuente: Autoria propia")
+print ("PROBLEMA # 2  Restaurante FASE V")
+print ("                             ")
+
+# 1 Matriz del menú: [Nombre del producto, Categoría, Precio base]
+menu = [
+    ["Hamburguesa", "Comida rápida", 30000],
+    ["Perro Caliente", "Comida rápida", 24000],
+    ["Ajiaco", "Almuerzo corriente", 19000],
+    ["Arroz con pollo", "Almuerzo corriente", 20000],
+    ["Gaseosa 1.5 ml", "Bebida", 7000],
+    ["Limonada Natural", "Bebida", 8000],
+    ["Torta de chocolate", "Postre", 5000]
+]
+
+#2 Parámetros de la promoción
+CATEGORIA_OBJETIVO = "Comida rápida"
+UMBRAL_PRECIO = 20000
+DESCUENTO = 0.15
+
+# Función para calcular el precio final
+
+def calcular_precio(precio_base, categoria):
+
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        precio_final = precio_base - (precio_base * DESCUENTO)
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+# Función para mostrar el menú con los precios finales
+
+print("MENÚ DEL RESTAURANTE CON DESCUENTOS")
+print("_____________") 
+
+for producto in menu:
+
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+
+# calcular el precio final    
+
+    precio_final = calcular_precio(precio_base, categoria)
+
+# Mostrar el resultado
+    print("Producto: ", nombre)
+    print("precio base: $", precio_base)
+
+    if categoria == CATEGORIA_OBJETIVO and precio_base > UMBRAL_PRECIO:
+        print("!!!Descuento aplicado!!!")
+    else:
+        print("!!!No aplica descuento!!!")    
+    print("Precio final: $", int(precio_final))
+    print("_____________")
